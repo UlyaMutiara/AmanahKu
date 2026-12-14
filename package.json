@@ -1,0 +1,11 @@
+{
+  "name": "amanahku",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix amanahku-backend install && npm --prefix amanahku-frontend install",
+    "backend": "npm --prefix amanahku-backend run dev",
+    "frontend": "npm --prefix amanahku-frontend run web",
+    "dev": "concurrently -n API,WEB -c yellow,cyan \"npm:backend\" \"npm:frontend\""
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}
