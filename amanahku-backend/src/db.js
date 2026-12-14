@@ -3,7 +3,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data')
+const isVercel = Boolean(process.env.VERCEL)
+const dir = isVercel
+  ? path.join('/tmp', 'amanahku', 'data')
+  : path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data')
 const file = path.join(dir, 'db.json')
 export let db
 let timer
